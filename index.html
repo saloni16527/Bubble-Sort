@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b1728">
+  <title>Bubble Sort Visualizer | IET Agra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="IET Agra Algorithm Lab home">
+      <span class="brand-mark">I</span>
+      <span><strong>IET AGRA</strong><small>ALGORITHM LAB</small></span>
+    </a>
+    <div class="header-meta"><span class="status-dot"></span> DATA STRUCTURES PROJECT <span class="meta-divider">/</span> CSE</div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">A visual approach to algorithms</p>
+      <h1>Make sorting<br><em>make sense.</em></h1>
+      <p class="intro-copy">Explore Bubble Sort through clear comparisons, deliberate motion and meaningful performance insights.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="control-panel panel">
+        <div class="section-heading"><div><p class="eyebrow">01 / Configure</p><h2>Visualizer controls</h2></div><span class="heading-icon">↗</span></div>
+        <div class="field">
+          <label for="values">Array values</label>
+          <input id="values" type="text" value="5, 1, 4, 2, 8" autocomplete="off" spellcheck="false">
+          <p class="field-hint">Use commas between 1 and 50 whole numbers.</p>
+        </div>
+        <div class="field">
+          <label for="order">Sorting direction</label>
+          <select id="order"><option value="asc">Ascending · smallest first</option><option value="desc">Descending · largest first</option></select>
+        </div>
+        <div class="field">
+          <label for="speed">Animation pace</label>
+          <select id="speed"><option value="1100">Slow · learn each move</option><option value="650" selected>Balanced · recommended</option><option value="250">Fast · quick overview</option></select>
+        </div>
+        <div class="button-grid">
+          <button class="button button-primary" id="start">Start sorting <span>→</span></button>
+          <button class="button button-quiet" id="random">Generate random</button>
+          <button class="button button-outline" id="reset">Reset array</button>
+        </div>
+        <div class="control-divider"></div>
+        <div class="button-grid button-grid-three">
+          <button class="button button-blue" id="step" disabled>Next step</button>
+          <button class="button button-blue" id="play" disabled>Auto play</button>
+          <button class="button button-outline" id="pause" disabled>Pause</button>
+        </div>
+        <p class="micro-note">Tip: Next step lets you inspect every adjacent comparison.</p>
+      </aside>
+
+      <section class="visual-column">
+        <div class="metrics">
+          <article class="metric-card"><span>Comparisons</span><strong id="comparisons">0</strong><small>Adjacent checks</small></article>
+          <article class="metric-card"><span>Swaps</span><strong id="swaps">0</strong><small>Value exchanges</small></article>
+          <article class="metric-card"><span>Passes</span><strong id="passes">0</strong><small>Completed rounds</small></article>
+          <article class="metric-card"><span>Array size</span><strong id="count">5</strong><small>Input elements</small></article>
+        </div>
+
+        <section class="panel chart-panel">
+          <div class="chart-heading">
+            <div><p class="eyebrow">02 / Live process</p><h2>Array visualization</h2></div>
+            <span class="live-label"><i></i><span id="status">READY</span></span>
+          </div>
+          <div class="chart-area">
+            <div class="bars" id="bars" aria-label="Array bar visualization"></div>
+          </div>
+          <div class="chart-footer">
+            <div class="legend">
+              <span><i class="legend-dot dot-unsorted"></i>Unsorted</span>
+              <span><i class="legend-dot dot-compare"></i>Comparing</span>
+              <span><i class="legend-dot dot-swap"></i>Swapping</span>
+              <span><i class="legend-dot dot-sorted"></i>Sorted</span>
+            </div>
+            <div class="progress-track"><div id="progress"></div></div>
+          </div>
+          <div class="activity-log" id="log" aria-live="polite"><b>Ready to begin.</b> Start sorting to watch the algorithm work.</div>
+        </section>
+      </section>
+    </section>
+
+    <section class="learning-grid">
+      <article class="panel learning-card">
+        <p class="eyebrow">03 / The idea</p><h2>How Bubble Sort works</h2>
+        <p>Bubble Sort repeatedly compares adjacent elements. When a pair is in the wrong order, the values are exchanged. After each pass, one more element reaches its final position.</p>
+        <div class="principle"><span>01</span><p>Compare two neighbouring values.</p></div>
+        <div class="principle"><span>02</span><p>Swap them when their order is incorrect.</p></div>
+        <div class="principle"><span>03</span><p>Stop early when a full pass makes no swaps.</p></div>
+      </article>
+      <article class="panel learning-card analysis-card">
+        <p class="eyebrow">04 / Performance</p><h2>Complexity at a glance</h2>
+        <table class="complexity-table">
+          <tr><th>Measure</th><th>Complexity</th></tr>
+          <tr><td>Best time</td><td><strong>O(n)</strong></td></tr>
+          <tr><td>Average time</td><td><strong>O(n²)</strong></td></tr>
+          <tr><td>Worst time</td><td><strong>O(n²)</strong></td></tr>
+          <tr><td>Auxiliary space</td><td><strong>O(1)</strong></td></tr>
+        </table>
+        <p class="analysis-note">Early stopping gives the best case O(n). The counters show actual operations; time complexity is theoretical.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer><span>SMART BUBBLE SORT VISUALIZER</span><span>INSTITUTE OF ENGINEERING & TECHNOLOGY · AGRA</span></footer>
+</body>
+</html>
